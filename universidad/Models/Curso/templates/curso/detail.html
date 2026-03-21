@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ curso.nombre }}{% endblock %}
+{% block page_title %}Detalle del Curso{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm text-center p-4">
+            <div class="mx-auto mb-3 bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center"
+                 style="width:80px;height:80px;">
+                <i class="bi bi-journal-bookmark-fill text-primary fs-1"></i>
+            </div>
+            <h5 class="fw-bold mb-1">{{ curso.nombre }}</h5>
+            <p class="text-muted small mb-1">{{ curso.codigo }}</p>
+            <p class="text-muted small mb-3">{{ curso.creditos }} crédito{{ curso.creditos|pluralize }}</p>
+            {% if curso.is_active %}
+                <span class="badge bg-success-subtle text-success">Activo</span>
+            {% else %}
+                <span class="badge bg-danger-subtle text-danger">Inactivo</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-transparent fw-semibold border-bottom">
+                Información del Curso
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted">Código</dt>
+                    <dd class="col-sm-8">{{ curso.codigo }}</dd>
+
+                    <dt class="col-sm-4 text-muted">Nombre</dt>
+                    <dd class="col-sm-8">{{ curso.nombre }}</dd>
+
+                    <dt class="col-sm-4 text-muted">Créditos</dt>
+                    <dd class="col-sm-8">{{ curso.creditos }}</dd>
+
+                    <dt class="col-sm-4 text-muted">Descripción</dt>
+                    <dd class="col-sm-8">{{ curso.descripcion|default:"—" }}</dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-transparent d-flex gap-2 justify-content-end">
+                <a href="{% url 'curso:list' %}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i> Volver
+                </a>
+                <a href="{% url 'curso:edit' curso.pk %}" class="btn btn-primary">
+                    <i class="bi bi-pencil-fill me-1"></i> Editar
+                </a>
+                <a href="{% url 'curso:delete' curso.pk %}" class="btn btn-outline-danger">
+                    <i class="bi bi-trash-fill me-1"></i> Eliminar
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
