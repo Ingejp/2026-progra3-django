@@ -33,10 +33,10 @@ class AlumnoForm(forms.ModelForm):
                 'class': 'form-control',
                 'placeholder': 'Teléfono (opcional)'
             }),
-            'gender': forms.Select(
-                choices=[('', '-- Seleccionar --'), ('M', 'Masculino'), ('F', 'Femenino')],
-                attrs={'class': 'form-select'}
-            ),
+            'gender': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Género'
+            }),
             'birth_date': forms.DateInput(attrs={
                 'class': 'form-control',
                 'type': 'date'
